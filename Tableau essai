@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Performances Dragons 2025</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f8fc;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #0055aa;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1em;
+      color: #555;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85em;
+      table-layout: fixed;
+    }
+
+    th, td {
+      padding: 8px;
+      text-align: center;
+      border-bottom: 1px solid #ccc;
+      word-wrap: break-word;
+    }
+
+    thead {
+      background-color: #e0e7f5;
+    }
+
+    .dragon-battu {
+      background-color: #d0e8ff;
+    }
+
+    .requin-battu {
+      background-color: #ffd6d6;
+    }
+
+    .aucun-battu {
+      background-color: #eeeeee;
+    }
+
+    @media screen and (max-width: 768px) {
+      table {
+        font-size: 0.75em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Performances des Nageurs – Saison 2025</h1>
+    <p>Comparaison des temps réalisés avec les temps Dragons et Requins</p>
+  </header>
+
+  <table id="table-performances">
+    <thead>
+      <tr>
+        <th>Nageur</th>
+        <th>Distance & Style</th>
+        <th>Date</th>
+        <th>Endroit</th>
+        <th>Temps Réalisé</th>
+        <th>Temps Dragons</th>
+        <th>Temps Requins</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="dragon-battu">
+        <td>Noa Braem</td>
+        <td>100m Brasse</td>
+        <td>08-03-2025</td>
+        <td>Comines</td>
+        <td>01:08,40</td>
+        <td>01:12,60</td>
+        <td>01:06,65</td>
+      </tr>
+      <tr class="requin-battu">
+        <td>Louis Lecourt</td>
+        <td>100m Brasse</td>
+        <td>21-04-2025</td>
+        <td>Waregem</td>
+        <td>01:03,86</td>
+        <td>01:07,50</td>
+        <td>01:01,75</td>
+      </tr>
+      <tr class="aucun-battu">
+        <td>Elise Terrier</td>
+        <td>100m Papillon</td>
+        <td>28-06-2025</td>
+        <td>Mons</td>
+        <td>01:12,30</td>
+        <td>01:13,10</td>
+        <td>01:10,68</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- jQuery + DataTables JS -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      $('#table-performances').DataTable({
+        pageLength: 25,
+        language: {
+          url: "//cdn.datatables.net/plug-ins/1.13.6/i18n/fr-FR.json"
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
